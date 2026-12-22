@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css">
+    <link rel="stylesheet" href="assets/images">
+    <title>Hello World</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+        
+
+
+        #hello-text {
+            font-size: 4rem;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        #hello-text:hover {
+            transform: scale(1.05);
+            color: #4ade80;
+        }
+
+        #hello-text:active {
+            transform: scale(0.95);
+        }
+
+
+        #gif-container {
+            margin-top: 30px;
+            opacity: 0;
+            transform: scale(0.5) translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+
+        #gif-container.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+
+        #gif-container img {
+            max-width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hello-text">Hello World</div>
+
+    <div id="gif-container">
+
+        <img id="my-gif" src="assets/images/hi.gif" alt="Моя гифка">
+    </div>
+
+    <script>
+        const helloText = document.getElementById('hello-text');
+        const gifContainer = document.getElementById('gif-container');
+
+        helloText.addEventListener('click', () => {
+
+            gifContainer.classList.toggle('visible');
+        });
+    </script>
+
+</body>
+</html>
